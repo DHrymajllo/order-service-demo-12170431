@@ -59,6 +59,11 @@ jobs:
               || echo "run $i failed"
           done
 
+: >-
+          --health-cmd "pg_isready -U postgres -d orders_test"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 20
       - uses: actions/upload-artifact@v4
         if: always()
         with:
